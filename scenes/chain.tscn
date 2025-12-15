@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://22tywf1ws0lx"]
+
+[ext_resource type="Script" uid="uid://csido5upk7ww1" path="res://scripts/character/character_state_machine/chain.gd" id="1_i8vwp"]
+[ext_resource type="Texture2D" uid="uid://cgkhfobxpxsrm" path="res://assests/Character/Hook/link_new.png" id="2_i8vwp"]
+[ext_resource type="Texture2D" uid="uid://cfprlhnb6kvkn" path="res://assests/Character/Hook/hook_new.png" id="3_i8vwp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6wnao"]
+radius = 5.09902
+
+[node name="Chain" type="Node2D"]
+script = ExtResource("1_i8vwp")
+
+[node name="Links" type="Sprite2D" parent="."]
+position = Vector2(-8, 12)
+texture = ExtResource("2_i8vwp")
+centered = false
+offset = Vector2(-3, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 360)
+
+[node name="Tip" type="CharacterBody2D" parent="."]
+collision_layer = 4
+
+[node name="Hook" type="Sprite2D" parent="Tip"]
+texture = ExtResource("3_i8vwp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tip"]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_6wnao")

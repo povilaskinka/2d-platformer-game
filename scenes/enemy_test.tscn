@@ -1,0 +1,55 @@
+[gd_scene load_steps=12 format=3 uid="uid://02w0h4w1k74k"]
+
+[ext_resource type="Script" uid="uid://c7gff4yqop4rv" path="res://scripts/enemies/enemy_test/enemy_test.gd" id="1_gep6m"]
+[ext_resource type="Texture2D" uid="uid://mq5n1cimq3j6" path="res://assests/crawl-tiles Oct-5-2010/dc-mon/eye_of_draining.png" id="1_y7jog"]
+[ext_resource type="Shader" uid="uid://bb6t8q4dbic1y" path="res://assests/Shaders/flicker.gdshader" id="2_ainam"]
+[ext_resource type="PackedScene" uid="uid://gjtbuqwxa3ru" path="res://scenes/health_bar.tscn" id="2_mo2s0"]
+[ext_resource type="Script" uid="uid://dn4apc6fqg654" path="res://scripts/enemies/enemy_test/enemy_test_state_machine.gd" id="5_wdycq"]
+[ext_resource type="Script" uid="uid://m54q2liwrl67" path="res://scripts/enemies/enemy_test/enemy_test_area.gd" id="6_7vixx"]
+[ext_resource type="Script" uid="uid://djst0tditauw7" path="res://scripts/enemies/enemy_test/enemy_test_idle.gd" id="6_g07vx"]
+[ext_resource type="Script" uid="uid://2ryiyciydrri" path="res://scripts/enemies/enemy_test/enemy_test_follow.gd" id="7_7vixx"]
+[ext_resource type="Script" uid="uid://cubo80fusyph4" path="res://scripts/enemies/enemy_test/enemy_test_attack.gd" id="8_joktd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mo2s0"]
+shader = ExtResource("2_ainam")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/amount = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gep6m"]
+radius = 13.0
+
+[node name="EnemyTest" type="CharacterBody2D"]
+script = ExtResource("1_gep6m")
+
+[node name="EnemyTestStateMachine" type="Node" parent="." node_paths=PackedStringArray("enemy", "current_state")]
+script = ExtResource("5_wdycq")
+enemy = NodePath("..")
+current_state = NodePath("EnemyTestIdle")
+
+[node name="EnemyTestIdle" type="Node" parent="EnemyTestStateMachine"]
+script = ExtResource("6_g07vx")
+
+[node name="EnemyTestFollow" type="Node" parent="EnemyTestStateMachine"]
+script = ExtResource("7_7vixx")
+
+[node name="EnemyTestAttack" type="Node" parent="EnemyTestStateMachine"]
+script = ExtResource("8_joktd")
+
+[node name="Area2d" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("6_7vixx")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2d"]
+material = SubResource("ShaderMaterial_mo2s0")
+texture = ExtResource("1_y7jog")
+
+[node name="HealthBar" parent="Area2d" instance=ExtResource("2_mo2s0")]
+visible = false
+offset_left = -10.0
+offset_top = -19.0
+offset_right = 10.0
+offset_bottom = -16.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2d"]
+shape = SubResource("CircleShape2D_gep6m")

@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://cin7ht5asffkx"]
+
+[ext_resource type="Texture2D" uid="uid://k4xbqjxnn6xa" path="res://assests/Weapons/Bullet_red.png" id="1_mkf8s"]
+[ext_resource type="Script" uid="uid://bhgxvk7rsd7a" path="res://scripts/character/bullet.gd" id="1_y25gk"]
+[ext_resource type="FontFile" uid="uid://b6nmb6itjjbou" path="res://assests/Fonts/Pixolletta8px.ttf" id="3_eoqba"]
+[ext_resource type="Script" uid="uid://cx8p85mtb8a70" path="res://scripts/damage_label.gd" id="3_l5glv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y25gk"]
+radius = 2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_qncy5"]
+font = ExtResource("3_eoqba")
+font_size = 10
+
+[node name="Bullet" type="Area2D"]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_y25gk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_mkf8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_y25gk")
+
+[node name="DamageLabel" type="Label" parent="."]
+z_index = 2
+z_as_relative = false
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_qncy5")
+script = ExtResource("3_l5glv")
+
+[node name="DespawnTimer" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="bullet_hit" from="." to="DamageLabel" method="_on_bullet_bullet_hit"]
+[connection signal="timeout" from="DespawnTimer" to="." method="_on_despawn_timer_timeout"]
